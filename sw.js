@@ -1,4 +1,4 @@
-const CACHE = 'flagquiz-v2';
+const CACHE = 'flagquiz-v3';
 
 const ASSETS = [
   '/adivina-bandera/',
@@ -53,8 +53,23 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Fetch — caché primero, red como respaldo
+// Fetch — archivos del juego: red primero (siempre la última versión), caché sin conexión
+//         banderas y fuentes: caché primero, red como respaldo
 self.addEventListener('fetch', e => {
+  if (e.request.method === 'GET' && new URL(e.request.url).origin === self.location.origin) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-cache' }).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          e.waitUntil(caches.open(CACHE).then(cache => cache.put(e.request, copy)));
+        }
+        return response;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true })
+        .then(cached => cached || Response.error()))
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(cached => {
       if (cached) return cached;

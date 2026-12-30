@@ -198,6 +198,9 @@ const COUNTRIES = [
   { name: "Tuvalu",               code: "tv", continent: "Oceanía" },
 ];
 
+// Banderas casi idénticas: solo aparecen juntas en modo difícil
+const LOOKALIKES = { td: 'ro', ro: 'td', id: 'mc', mc: 'id' };
+
 // =============================================
 //  ESTADO
 // =============================================
@@ -209,8 +212,8 @@ let state = {
   bestStreak:  0,
   correct:     0,
   wrong:       0,
-  rounds:      15,
-  numOptions:  4,
+  rounds:      10,
+  numOptions:  3,
   answered:    false,
 };
 
@@ -291,9 +294,14 @@ function flagUrl(code) {
 }
 
 function getOptions(correct) {
-  const others = shuffle(COUNTRIES.filter(c => c.code !== correct.code))
-    .slice(0, state.numOptions - 1);
-  return shuffle([correct, ...others]);
+  const twinCode = LOOKALIKES[correct.code];
+  const others = shuffle(COUNTRIES.filter(c => c.code !== correct.code && c.code !== twinCode));
+
+  // En difícil, la bandera gemela siempre está entre las opciones
+  if (twinCode && state.numOptions >= 5) {
+    others.unshift(COUNTRIES.find(c => c.code === twinCode));
+  }
+  return shuffle([correct, ...others.slice(0, state.numOptions - 1)]);
 }
 
 function renderQuestion() {
@@ -329,7 +337,7 @@ function renderQuestion() {
   const opts = getOptions(q);
 
   // Columnas según cantidad de opciones
-  grid.style.gridTemplateColumns = state.numOptions <= 4 ? '1fr 1fr' : '1fr 1fr 1fr';
+  grid.classList.toggle('cols-3', state.numOptions > 4);
 
   opts.forEach(opt => {
     const btn = document.createElement('button');
@@ -395,6 +403,8 @@ function showFeedback(ok, msg) {
 }
 
 function nextQuestion() {
+  if (!state.answered) return;
+  state.answered = false;
   state.current++;
   if (state.current >= state.rounds) {
     showResult();
@@ -435,6 +445,7 @@ function showResult() {
   $('resultEmoji').textContent = emoji;
   $('resultTitle').textContent = title;
   $('resultScore').textContent = `${state.correct} / ${state.rounds} correctas (${pct}%)`;
+  $('resultPoints').textContent = `${state.score} puntos`;
   $('resultMsg').textContent   = msg;
   $('statCorrect').textContent  = state.correct;
   $('statWrong').textContent    = state.wrong;
