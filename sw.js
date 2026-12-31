@@ -20,7 +20,8 @@ const FLAG_CODES = [
   'eg','ng','za','ke','et','gh','ma','dz','tz','ao','mz','cm','ci','sn','ml',
   'bf','zw','zm','ug','rw','so','sd','ly','tn','mr','ne','td','cg','cd','mg',
   'gn','bj','tg','sl','lr','er','ss','cf','gq','ga','bw','na','ls','sz','mw',
-  'mu','cv','dj','km','au','nz','pg','fj','vu','ws','to','ki','fm','pw','mh','nr','tv'
+  'mu','cv','dj','km','au','nz','pg','fj','vu','ws','to','ki','fm','pw','mh','nr','tv',
+  'ag','dm','gd','kn','lc','vc','va','ps','gm','gw','bi','st','sc','sb'
 ];
 
 const FLAG_URLS = FLAG_CODES.map(c => `https://flagcdn.com/w320/${c}.png`);

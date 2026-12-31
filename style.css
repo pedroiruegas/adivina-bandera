@@ -193,6 +193,11 @@ body::before {
   color: var(--text);
 }
 
+.home-record {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 /* Start button */
 .btn-start {
   width: 100%;
@@ -250,6 +255,21 @@ body::before {
   top: 0;
   z-index: 10;
 }
+.btn-back {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.18s;
+}
+.btn-back:hover { border-color: var(--accent); }
 .hud-item {
   display: flex;
   flex-direction: column;
@@ -485,6 +505,11 @@ body::before {
   font-weight: 700;
   color: var(--text);
 }
+.result-record {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.result-record.new { color: var(--correct); font-weight: 500; }
 .result-msg {
   font-size: 0.95rem;
   color: var(--text-muted);
@@ -532,6 +557,7 @@ body::before {
 }
 @media (max-width: 400px) {
   .mode-options { flex-direction: column; }
+  .game-header { gap: 0.6rem; padding: 1.25rem 1rem; }
   .result-stats { gap: 0.5rem; }
   .stat-card { padding-inline: 0.25rem; min-width: 0; }
   .stat-lbl { font-size: 0.65rem; letter-spacing: 0.03em; }

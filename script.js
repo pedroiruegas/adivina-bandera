@@ -34,6 +34,12 @@ const COUNTRIES = [
   { name: "Surinam",              code: "sr", continent: "América" },
   { name: "Canadá",               code: "ca", continent: "América" },
   { name: "Estados Unidos",       code: "us", continent: "América" },
+  { name: "Antigua y Barbuda",    code: "ag", continent: "América" },
+  { name: "Dominica",             code: "dm", continent: "América" },
+  { name: "Granada",              code: "gd", continent: "América" },
+  { name: "San Cristóbal y Nieves", code: "kn", continent: "América" },
+  { name: "Santa Lucía",          code: "lc", continent: "América" },
+  { name: "San Vicente y las Granadinas", code: "vc", continent: "América" },
 
   // Europa
   { name: "España",               code: "es", continent: "Europa" },
@@ -68,7 +74,7 @@ const COUNTRIES = [
   { name: "Albania",              code: "al", continent: "Europa" },
   { name: "Bosnia y Herzegovina", code: "ba", continent: "Europa" },
   { name: "Macedonia del Norte",  code: "mk", continent: "Europa" },
-  { name: "Moldova",              code: "md", continent: "Europa" },
+  { name: "Moldavia",             code: "md", continent: "Europa" },
   { name: "Bielorrusia",          code: "by", continent: "Europa" },
   { name: "Estonia",              code: "ee", continent: "Europa" },
   { name: "Letonia",              code: "lv", continent: "Europa" },
@@ -82,6 +88,7 @@ const COUNTRIES = [
   { name: "San Marino",           code: "sm", continent: "Europa" },
   { name: "Liechtenstein",        code: "li", continent: "Europa" },
   { name: "Chipre",               code: "cy", continent: "Europa" },
+  { name: "Ciudad del Vaticano",  code: "va", continent: "Europa" },
 
   // Asia
   { name: "Japón",                code: "jp", continent: "Asia" },
@@ -130,6 +137,7 @@ const COUNTRIES = [
   { name: "Kirguistán",           code: "kg", continent: "Asia" },
   { name: "Tayikistán",           code: "tj", continent: "Asia" },
   { name: "Turkmenistán",         code: "tm", continent: "Asia" },
+  { name: "Palestina",            code: "ps", continent: "Asia" },
 
   // África
   { name: "Egipto",               code: "eg", continent: "África" },
@@ -175,18 +183,23 @@ const COUNTRIES = [
   { name: "Botsuana",             code: "bw", continent: "África" },
   { name: "Namibia",              code: "na", continent: "África" },
   { name: "Lesoto",               code: "ls", continent: "África" },
-  { name: "Suazilandia",          code: "sz", continent: "África" },
+  { name: "Esuatini",             code: "sz", continent: "África" },
   { name: "Malaui",               code: "mw", continent: "África" },
-  { name: "Mauritius",            code: "mu", continent: "África" },
+  { name: "Mauricio",             code: "mu", continent: "África" },
   { name: "Cabo Verde",           code: "cv", continent: "África" },
   { name: "Yibuti",               code: "dj", continent: "África" },
   { name: "Comoras",              code: "km", continent: "África" },
+  { name: "Gambia",               code: "gm", continent: "África" },
+  { name: "Guinea-Bisáu",         code: "gw", continent: "África" },
+  { name: "Burundi",              code: "bi", continent: "África" },
+  { name: "Santo Tomé y Príncipe", code: "st", continent: "África" },
+  { name: "Seychelles",           code: "sc", continent: "África" },
 
   // Oceanía
   { name: "Australia",            code: "au", continent: "Oceanía" },
   { name: "Nueva Zelanda",        code: "nz", continent: "Oceanía" },
   { name: "Papúa Nueva Guinea",   code: "pg", continent: "Oceanía" },
-  { name: "Fiji",                 code: "fj", continent: "Oceanía" },
+  { name: "Fiyi",                 code: "fj", continent: "Oceanía" },
   { name: "Vanuatu",              code: "vu", continent: "Oceanía" },
   { name: "Samoa",                code: "ws", continent: "Oceanía" },
   { name: "Tonga",                code: "to", continent: "Oceanía" },
@@ -196,6 +209,7 @@ const COUNTRIES = [
   { name: "Islas Marshall",       code: "mh", continent: "Oceanía" },
   { name: "Nauru",                code: "nr", continent: "Oceanía" },
   { name: "Tuvalu",               code: "tv", continent: "Oceanía" },
+  { name: "Islas Salomón",        code: "sb", continent: "Oceanía" },
 ];
 
 // Banderas casi idénticas: solo aparecen juntas en modo difícil
@@ -214,6 +228,7 @@ let state = {
   wrong:       0,
   rounds:      10,
   numOptions:  3,
+  mode:        'facil',
   answered:    false,
 };
 
@@ -244,13 +259,48 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.classList.add('active');
     state.rounds     = parseInt(btn.dataset.rounds);
     state.numOptions = parseInt(btn.dataset.options);
+    state.mode       = btn.dataset.mode;
+    renderHomeRecord();
   });
 });
 
 $('btnStart').addEventListener('click', startGame);
 $('btnRestart').addEventListener('click', startGame);
-$('btnHome').addEventListener('click', () => showScreen('home'));
+$('btnHome').addEventListener('click', goHome);
+$('btnBack').addEventListener('click', () => {
+  // Solo pide confirmar si ya hay respuestas que se perderían
+  const started = state.correct + state.wrong > 0;
+  if (!started || confirm('¿Salir al menú? Se perderá esta partida.')) goHome();
+});
 $('btnNext').addEventListener('click', nextQuestion);
+
+function goHome() {
+  renderHomeRecord();
+  showScreen('home');
+}
+
+// =============================================
+//  RÉCORD (se guarda en este dispositivo)
+// =============================================
+const MODE_NAMES = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
+const recordKey  = mode => `flagquiz-record-${mode}`;
+
+function getRecord(mode) {
+  try { return parseInt(localStorage.getItem(recordKey(mode))) || 0; }
+  catch { return 0; } // almacenamiento bloqueado por el navegador
+}
+
+function saveRecord(mode, score) {
+  try { localStorage.setItem(recordKey(mode), score); } catch {}
+}
+
+function renderHomeRecord() {
+  const record = getRecord(state.mode);
+  $('homeRecord').textContent = record
+    ? `🏆 Tu récord en ${MODE_NAMES[state.mode]}: ${record} puntos`
+    : `Aún no tienes récord en ${MODE_NAMES[state.mode]}`;
+}
+renderHomeRecord();
 
 // =============================================
 //  TEMA
@@ -446,6 +496,15 @@ function showResult() {
   $('resultTitle').textContent = title;
   $('resultScore').textContent = `${state.correct} / ${state.rounds} correctas (${pct}%)`;
   $('resultPoints').textContent = `${state.score} puntos`;
+
+  const record      = getRecord(state.mode);
+  const isNewRecord = state.score > record;
+  if (isNewRecord) saveRecord(state.mode, state.score);
+  $('resultRecord').textContent = isNewRecord
+    ? '🏆 ¡Nuevo récord!'
+    : `Récord en ${MODE_NAMES[state.mode]}: ${record} puntos`;
+  $('resultRecord').classList.toggle('new', isNewRecord);
+
   $('resultMsg').textContent   = msg;
   $('statCorrect').textContent  = state.correct;
   $('statWrong').textContent    = state.wrong;

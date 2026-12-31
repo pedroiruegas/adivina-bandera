@@ -5,10 +5,10 @@
 ![css3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![javascript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![flags](https://img.shields.io/badge/flags-flagcdn.com-blue)
-![countries](https://img.shields.io/badge/países-160+-9cf)
+![countries](https://img.shields.io/badge/países-197-9cf)
 ![tema](https://img.shields.io/badge/tema-claro%2Foscuro-lightgrey)
 
-Juego de geografía donde tienes que adivinar a qué país pertenece cada bandera. Más de 160 países de todo el mundo, 3 niveles de dificultad y sistema de racha con puntos extra.
+Juego de geografía donde tienes que adivinar a qué país pertenece cada bandera. 197 países de todo el mundo, 3 niveles de dificultad y sistema de racha con puntos extra.
 
 🔗 **[Jugar ahora → pedroiruegas.github.io/adivina-bandera](https://pedroiruegas.github.io/adivina-bandera/)**
 
@@ -31,9 +31,10 @@ Juego de geografía donde tienes que adivinar a qué país pertenece cada bander
 
 ## Características
 
-- 🗺️ Más de 160 países de América, Europa, Asia, África y Oceanía
+- 🗺️ 197 países de América, Europa, Asia, África y Oceanía
 - 🏳️ Banderas reales via [flagcdn.com](https://flagcdn.com)
 - 🔥 Sistema de racha con puntos bonus
+- 🏆 Récord por dificultad, guardado en tu dispositivo
 - 🌙 Modo oscuro / claro con toggle
 - 📱 Diseño responsivo para móvil y escritorio
 - ⚡ Sin frameworks ni dependencias — HTML, CSS y JS puro
