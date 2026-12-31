@@ -6,6 +6,8 @@ const ASSETS = [
   '/adivina-bandera/style.css',
   '/adivina-bandera/script.js',
   '/adivina-bandera/manifest.json',
+  ...['hola.webp', 'bien.webp', 'ups.webp', 'record.webp', 'logo.webp', 'garamond.woff2',
+      'fondo-inicio.webp', 'fondo-partida.webp', 'fondo-record.webp'].map(f => `/adivina-bandera/img/${f}`),
 ];
 
 const FLAG_CODES = [
@@ -55,7 +57,7 @@ self.addEventListener('activate', e => {
 });
 
 // Fetch — archivos del juego: red primero (siempre la última versión), caché sin conexión
-//         banderas y fuentes: caché primero, red como respaldo
+//         banderas: caché primero, red como respaldo
 self.addEventListener('fetch', e => {
   if (e.request.method === 'GET' && new URL(e.request.url).origin === self.location.origin) {
     e.respondWith(

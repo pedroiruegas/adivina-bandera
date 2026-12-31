@@ -251,12 +251,66 @@ function showScreen(name) {
 }
 
 // =============================================
+//  MASCOTA
+//  Cada pose es una hoja de 24 cuadros (6 × 4) en img/
+// =============================================
+const POSES = { hola: 'img/hola.webp', bien: 'img/bien.webp', ups: 'img/ups.webp', record: 'img/record.webp' };
+const FRAMES = 24, SHEET_COLS = 6, FRAME_MS = 1000 / 12;
+const STILL_FRAME = { record: 14 }; // cuadro fijo si el usuario pidió menos movimiento
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mascots = [...document.querySelectorAll('.mascot')];
+const sheets  = {};
+let lastFrame = -1;
+
+function setPose(id, pose) {
+  $(id).dataset.pose = pose;
+  lastFrame = -1; // redibujar de inmediato
+}
+
+function drawMascots(frame) {
+  const canvas = mascots.find(c => c.closest('.screen.active'));
+  if (!canvas) return;
+  const pose  = canvas.dataset.pose;
+  const sheet = sheets[pose];
+  if (!sheet?.naturalWidth) return;
+  const i = reducedMotion.matches ? STILL_FRAME[pose] || 0 : frame;
+  const { width: w, height: h } = canvas;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(sheet, (i % SHEET_COLS) * w, Math.floor(i / SHEET_COLS) * h, w, h, 0, 0, w, h);
+}
+
+function tickMascots(now) {
+  const frame = Math.floor(now / FRAME_MS) % FRAMES;
+  if (frame !== lastFrame) {
+    lastFrame = frame;
+    drawMascots(frame);
+  }
+  requestAnimationFrame(tickMascots);
+}
+
+function loadSheet(pose) {
+  sheets[pose] = new Image();
+  sheets[pose].src = POSES[pose];
+}
+loadSheet('hola');
+requestAnimationFrame(tickMascots);
+
+// Lo demás se descarga cuando el inicio ya está listo
+addEventListener('load', () => {
+  ['bien', 'ups', 'record'].forEach(loadSheet);
+  ['partida', 'record'].forEach(name => { new Image().src = `img/fondo-${name}.webp`; });
+});
+
+// =============================================
 //  INICIO
 // =============================================
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn);
+    });
     state.rounds     = parseInt(btn.dataset.rounds);
     state.numOptions = parseInt(btn.dataset.options);
     state.mode       = btn.dataset.mode;
@@ -295,9 +349,10 @@ function saveRecord(mode, score) {
 }
 
 function renderHomeRecord() {
+  $('modeInfo').textContent = `${state.rounds} rondas, ${state.numOptions} opciones`;
   const record = getRecord(state.mode);
   $('homeRecord').textContent = record
-    ? `🏆 Tu récord en ${MODE_NAMES[state.mode]}: ${record} puntos`
+    ? `Tu récord en ${MODE_NAMES[state.mode]}: ${record} puntos`
     : `Aún no tienes récord en ${MODE_NAMES[state.mode]}`;
 }
 renderHomeRecord();
@@ -361,20 +416,16 @@ function renderQuestion() {
   // Bandera
   const img = $('flagImg');
   img.style.opacity = '0';
+  img.alt = 'Bandera';
   img.src = flagUrl(q.code);
   img.onload = () => { img.style.opacity = '1'; };
   img.onerror = () => {
     img.style.opacity = '1';
-    img.alt = '🏳';
+    img.alt = 'No se pudo cargar la bandera';
   };
 
   const tag = $('continentTag');
-  if (state.numOptions <= 3) {
-    tag.textContent = q.continent;
-    tag.style.visibility = 'visible';
-  } else {
-    tag.style.visibility = 'hidden';
-  }
+  tag.textContent = state.numOptions <= 3 ? `Está en ${q.continent}` : '';
 
   // Progreso
   const pct = (state.current / state.rounds) * 100;
@@ -402,6 +453,7 @@ function renderQuestion() {
   fb.classList.remove('show');
   $('feedbackMsg').textContent = '';
   $('feedbackMsg').className = 'feedback-msg';
+  setPose('gameMascot', 'hola');
 }
 
 function checkAnswer(btn, selected, correct) {
@@ -421,7 +473,7 @@ function checkAnswer(btn, selected, correct) {
     state.streak++;
     state.correct++;
     if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-    showFeedback(true, state.streak >= 3 ? `¡Correcto! 🔥 Racha ×${state.streak}` : '¡Correcto!');
+    showFeedback(true, state.streak >= 3 ? `¡Correcto! Racha ×${state.streak}` : '¡Correcto!');
   } else {
     btn.classList.add('wrong');
     // Shake flag
@@ -430,17 +482,16 @@ function checkAnswer(btn, selected, correct) {
     wrap.addEventListener('animationend', () => wrap.classList.remove('shake'), { once: true });
     state.streak = 0;
     state.wrong++;
-    showFeedback(false, `Era: ${correct.name}`);
+    showFeedback(false, `Era ${correct.name}`);
   }
 
   updateHUD();
 
   // Auto-avanzar si es la última pregunta
-  const fb = $('feedbackBar');
   if (state.current + 1 >= state.rounds) {
-    $('btnNext').textContent = 'Ver resultado →';
+    $('btnNext').textContent = 'Ver resultado';
   } else {
-    $('btnNext').textContent = 'Siguiente →';
+    $('btnNext').textContent = 'Siguiente';
   }
 }
 
@@ -450,6 +501,7 @@ function showFeedback(ok, msg) {
   txt.textContent = msg;
   txt.className = 'feedback-msg ' + (ok ? 'ok' : 'err');
   fb.classList.add('show');
+  setPose('gameMascot', ok ? 'bien' : 'ups');
 }
 
 function nextQuestion() {
@@ -474,36 +526,36 @@ function updateHUD() {
 function showResult() {
   const pct = Math.round((state.correct / state.rounds) * 100);
 
-  let emoji, title, msg;
+  let title, msg;
   if (pct === 100) {
-    emoji = '🏆'; title = '¡Perfecto!';
+    title = '¡Perfecto!';
     msg = 'Conoces cada rincón del planeta. Impresionante.';
   } else if (pct >= 80) {
-    emoji = '🌟'; title = '¡Excelente!';
+    title = '¡Excelente!';
     msg = 'Tienes un dominio de la geografía mundial muy sólido.';
   } else if (pct >= 60) {
-    emoji = '😎'; title = '¡Muy bien!';
+    title = '¡Muy bien!';
     msg = 'Buen conocimiento del mundo. Sigue practicando.';
   } else if (pct >= 40) {
-    emoji = '🌍'; title = 'Nada mal';
+    title = 'Nada mal';
     msg = 'El mundo es grande, ¡pero ya vas conociendo más!';
   } else {
-    emoji = '📚'; title = 'A practicar';
+    title = 'A practicar';
     msg = 'Cada intento te hace más geógrafo. ¡Vuelve a intentarlo!';
   }
 
-  $('resultEmoji').textContent = emoji;
-  $('resultTitle').textContent = title;
   $('resultScore').textContent = `${state.correct} / ${state.rounds} correctas (${pct}%)`;
   $('resultPoints').textContent = `${state.score} puntos`;
 
   const record      = getRecord(state.mode);
   const isNewRecord = state.score > record;
   if (isNewRecord) saveRecord(state.mode, state.score);
+  $('resultTitle').textContent  = isNewRecord ? '¡Nuevo récord!' : title;
   $('resultRecord').textContent = isNewRecord
-    ? '🏆 ¡Nuevo récord!'
+    ? `Tu mejor partida en ${MODE_NAMES[state.mode]}`
     : `Récord en ${MODE_NAMES[state.mode]}: ${record} puntos`;
-  $('resultRecord').classList.toggle('new', isNewRecord);
+  screens.result.classList.toggle('new-record', isNewRecord);
+  setPose('resultMascot', isNewRecord ? 'record' : pct >= 60 ? 'bien' : pct >= 40 ? 'hola' : 'ups');
 
   $('resultMsg').textContent   = msg;
   $('statCorrect').textContent  = state.correct;

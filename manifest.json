@@ -6,8 +6,8 @@
   "scope": "/adivina-bandera/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0f",
-  "theme_color": "#7c6fff",
+  "background_color": "#2a1478",
+  "theme_color": "#2a1478",
   "icons": [
     {
       "src": "icons/icon-192.png",

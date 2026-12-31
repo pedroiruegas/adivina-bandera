@@ -2,17 +2,16 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Flag Quiz — Adivina la Bandera</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png" />
+  <link rel="preload" href="img/garamond.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Al cambiar style.css o script.js, subir el número de ?v= en los dos -->
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#7c6fff" />
+  <meta name="theme-color" content="#2a1478" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -24,106 +23,98 @@
   <!-- PANTALLA: Inicio -->
   <div class="screen active" id="screen-home">
     <div class="home-content">
-      <div class="home-top-bar">
-        <button class="theme-toggle" id="themeToggleHome" aria-label="Cambiar tema">
-          <span class="icon-sun">☀️</span>
-          <span class="icon-moon">🌙</span>
-        </button>
-      </div>
-      <div class="logo-mark">🌍</div>
-      <h1 class="title">Flag<span class="accent">Quiz</span></h1>
-      <p class="subtitle">¿Cuántas banderas del mundo reconoces?</p>
+      <h1 class="logo"><img src="img/logo.webp" width="881" height="260" alt="FlagQuiz" /></h1>
+      <button class="theme-toggle" id="themeToggleHome" aria-label="Cambiar tema" title="Cambiar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A9 9 0 0 1 9.5 4a9 9 0 1 0 10.5 10.5z"/></svg>
+      </button>
 
-      <div class="mode-selector">
-        <p class="mode-label">Dificultad</p>
-        <div class="mode-options">
-          <button class="mode-btn active" data-mode="facil" data-rounds="10" data-options="3">Fácil<span>10 rondas · 3 opciones</span></button>
-          <button class="mode-btn" data-mode="normal" data-rounds="15" data-options="4">Normal<span>15 rondas · 4 opciones</span></button>
-          <button class="mode-btn" data-mode="dificil" data-rounds="20" data-options="5">Difícil<span>20 rondas · 5 opciones</span></button>
+      <canvas class="mascot" data-pose="hola" width="480" height="480" role="img" aria-label="La mascota, un planeta Tierra de caricatura, saluda"></canvas>
+
+      <div class="menu">
+        <p class="subtitle">¿Cuántas banderas del mundo reconoces?</p>
+        <div class="mode-options" role="group" aria-label="Dificultad">
+          <button class="mode-btn active" data-mode="facil" data-rounds="10" data-options="3" aria-pressed="true">Fácil</button>
+          <button class="mode-btn" data-mode="normal" data-rounds="15" data-options="4" aria-pressed="false">Normal</button>
+          <button class="mode-btn" data-mode="dificil" data-rounds="20" data-options="5" aria-pressed="false">Difícil</button>
         </div>
-        <p class="home-record" id="homeRecord"></p>
+        <div class="mode-info" aria-live="polite">
+          <p id="modeInfo"></p>
+          <p id="homeRecord"></p>
+        </div>
+        <button class="btn-start" id="btnStart"><i aria-hidden="true"></i>¡Presiona para jugar!</button>
+        <p class="credit">Banderas: <a href="https://flagcdn.com" target="_blank" rel="noopener">flagcdn.com</a></p>
       </div>
-
-      <button class="btn-start" id="btnStart">Jugar →</button>
-
-      <p class="credit">Banderas: <a href="https://flagcdn.com" target="_blank">flagcdn.com</a></p>
     </div>
   </div>
 
   <!-- PANTALLA: Juego -->
   <div class="screen" id="screen-game">
-    <header class="game-header">
-      <button class="btn-back" id="btnBack" aria-label="Regresar al menú" title="Regresar al menú">←</button>
-      <div class="hud-item">
-        <span class="hud-val" id="hudScore">0</span>
-        <span class="hud-lbl">puntos</span>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <span class="progress-text" id="progressText">1 / 15</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-val" id="hudStreak">0</span>
-        <span class="hud-lbl">racha 🔥</span>
-      </div>
-      <button class="theme-toggle theme-toggle--header" id="themeToggleGame" aria-label="Cambiar tema">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-      </button>
-    </header>
-
-    <main class="game-main">
-      <div class="flag-stage">
-        <div class="flag-wrap" id="flagWrap">
-          <img class="flag-img" id="flagImg" src="" alt="Bandera" />
+    <div class="game-content">
+      <header class="game-header">
+        <button class="btn-back" id="btnBack" aria-label="Regresar al menú" title="Regresar al menú">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 4l-8 8 8 8"/></svg>
+        </button>
+        <div class="hud-item"><span class="hud-lbl">Puntos</span> <span class="hud-val" id="hudScore">0</span></div>
+        <div class="progress-wrap">
+          <span class="progress-text" id="progressText">1 / 15</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
         </div>
-        <p class="continent-tag" id="continentTag"></p>
-      </div>
+        <div class="hud-item"><span class="hud-lbl">Racha</span> <span class="hud-val" id="hudStreak">0</span></div>
+        <button class="theme-toggle" id="themeToggleGame" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A9 9 0 0 1 9.5 4a9 9 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </header>
 
-      <p class="question-text">¿De qué país es esta bandera?</p>
+      <main class="game-main">
+        <div class="flag-stage">
+          <div class="flag-wrap" id="flagWrap">
+            <img class="flag-img" id="flagImg" alt="Bandera" />
+          </div>
+          <p class="question-text">¿De qué país es esta bandera? <span class="continent-tag" id="continentTag"></span></p>
+        </div>
 
-      <div class="options-grid" id="optionsGrid"></div>
+        <div class="options-grid" id="optionsGrid"></div>
 
-      <div class="feedback-bar" id="feedbackBar">
-        <span class="feedback-msg" id="feedbackMsg"></span>
-        <button class="btn-next" id="btnNext">Siguiente →</button>
-      </div>
-    </main>
+        <div class="feedback-bar" id="feedbackBar">
+          <span class="feedback-msg" id="feedbackMsg" role="status"></span>
+          <button class="btn-next" id="btnNext">Siguiente</button>
+        </div>
+      </main>
+
+      <canvas class="mascot" id="gameMascot" data-pose="hola" width="480" height="480" aria-hidden="true"></canvas>
+    </div>
   </div>
 
   <!-- PANTALLA: Resultado -->
   <div class="screen" id="screen-result">
     <div class="result-content">
-      <div class="result-emoji" id="resultEmoji"></div>
-      <h2 class="result-title" id="resultTitle"></h2>
-      <p class="result-score" id="resultScore"></p>
-      <p class="result-points" id="resultPoints"></p>
-      <p class="result-record" id="resultRecord"></p>
-      <p class="result-msg" id="resultMsg"></p>
-
-      <div class="result-stats">
-        <div class="stat-card">
-          <span class="stat-val" id="statCorrect">0</span>
-          <span class="stat-lbl">correctas</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-val" id="statWrong">0</span>
-          <span class="stat-lbl">incorrectas</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-val" id="statBestStreak">0</span>
-          <span class="stat-lbl">mejor racha</span>
-        </div>
+      <div class="result-head">
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-msg" id="resultMsg"></p>
       </div>
 
-      <div class="result-actions">
-        <button class="btn-start" id="btnRestart">Jugar de nuevo →</button>
-        <button class="btn-outline" id="btnHome">Inicio</button>
+      <canvas class="mascot" id="resultMascot" data-pose="hola" width="480" height="480" aria-hidden="true"></canvas>
+
+      <div class="result-data">
+        <p class="result-points" id="resultPoints"></p>
+        <p class="result-record" id="resultRecord"></p>
+        <p class="result-score" id="resultScore"></p>
+        <p class="result-stats">
+          <span>Correctas <b id="statCorrect">0</b></span>
+          <span>Incorrectas <b id="statWrong">0</b></span>
+          <span>Mejor racha <b id="statBestStreak">0</b></span>
+        </p>
+        <div class="result-actions">
+          <button class="btn-start" id="btnRestart"><i aria-hidden="true"></i>Jugar de nuevo</button>
+          <button class="btn-outline" id="btnHome">Ir al menú</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/adivina-bandera/sw.js');

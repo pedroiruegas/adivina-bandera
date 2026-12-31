@@ -35,6 +35,8 @@ Juego de geografía donde tienes que adivinar a qué país pertenece cada bander
 - 🏳️ Banderas reales via [flagcdn.com](https://flagcdn.com)
 - 🔥 Sistema de racha con puntos bonus
 - 🏆 Récord por dificultad, guardado en tu dispositivo
+- 🌎 Mascota animada que saluda, festeja y se asusta según cómo te va
+- 🎮 Estilo Y2K inspirado en los juegos de PS2
 - 🌙 Modo oscuro / claro con toggle
 - 📱 Diseño responsivo para móvil y escritorio
 - ⚡ Sin frameworks ni dependencias — HTML, CSS y JS puro
@@ -62,7 +64,8 @@ No necesitas ninguna tienda — se instala directo desde el navegador.
 
 - HTML5 + CSS3 + JavaScript vanilla
 - Banderas: [flagcdn.com](https://flagcdn.com) (CDN gratuito, ~250 países)
-- Fuentes: [Syne](https://fonts.google.com/specimen/Syne) + [DM Sans](https://fonts.google.com/specimen/DM+Sans) via Google Fonts
+- Fuente: [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (incluida en `img/`, licencia OFL)
+- Mascota y fondos: modelados con [three.js](https://threejs.org) y guardados como imágenes; textura de la Tierra de NASA Blue Marble
 
 ---
 
