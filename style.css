@@ -23,7 +23,13 @@
 /* ===== RESET ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; overflow: hidden; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+/* Sin zoom por doble toque al jugar rápido */
+* { touch-action: manipulation; }
+/* Instalada como app: tampoco zoom con dos dedos (en el navegador sí se permite) */
+@media (display-mode: standalone) {
+  * { touch-action: pan-y; }
+}
 body {
   font: 600 20px/1.3 'Garamond PS2', Garamond, Georgia, serif;
   color: var(--white);

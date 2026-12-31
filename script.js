@@ -302,6 +302,12 @@ addEventListener('load', () => {
   ['partida', 'record'].forEach(name => { new Image().src = `img/fondo-${name}.webp`; });
 });
 
+// Instalada como app en iPhone: bloquear el zoom con dos dedos
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+  ['gesturestart', 'gesturechange'].forEach(type =>
+    document.addEventListener(type, e => e.preventDefault(), { passive: false }));
+}
+
 // =============================================
 //  INICIO
 // =============================================
