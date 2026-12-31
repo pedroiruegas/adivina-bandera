@@ -337,7 +337,7 @@ function renderQuestion() {
   const opts = getOptions(q);
 
   // Columnas según cantidad de opciones
-  grid.classList.toggle('cols-3', state.numOptions > 4);
+  grid.classList.toggle('cols-3', state.numOptions !== 4);
 
   opts.forEach(opt => {
     const btn = document.createElement('button');
