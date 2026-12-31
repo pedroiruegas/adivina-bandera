@@ -1,9 +1,19 @@
-/* Letra incluida en el proyecto: funciona sin conexión */
+/* Letras incluidas en el proyecto: funcionan sin conexión */
 @font-face {
-  font-family: 'Garamond PS2';
-  src: url(img/garamond.woff2) format('woff2');
+  font-family: 'Pixel';
+  src: url(img/pixelify.woff2) format('woff2');
   font-weight: 600;
   font-display: swap;
+  size-adjust: 98%;
+}
+/* Números y mayúsculas: en Pixelify la C parece O, la B parece G y el 5 parece 8 */
+@font-face {
+  font-family: 'Pixel';
+  src: url(img/jersey.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+30-39, U+41-5A, U+C0-DD;
 }
 
 /* ===== TOKENS ===== */
@@ -31,12 +41,15 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   * { touch-action: pan-y; }
 }
 body {
-  font: 600 20px/1.3 'Garamond PS2', Garamond, Georgia, serif;
+  font: 600 20px/1.3 'Pixel', 'Courier New', monospace;
   color: var(--white);
   text-shadow: var(--shadow);
+  font-variant-ligatures: none; /* la unión de 'fl' se leía como A */
+  word-spacing: 0.1em;
 }
 button {
   font: inherit;
+  word-spacing: inherit;
   color: inherit;
   text-shadow: inherit;
   background: none;
@@ -321,11 +334,11 @@ html:has(#screen-result.new-record.active) { background: #3b2205; }
     background: linear-gradient(rgba(26,11,74,0), rgba(26,11,74,0.85) 40px);
   }
   .new-record .result-data::before { background: linear-gradient(rgba(70,20,0,0), rgba(70,20,0,0.8) 40px); }
-  .subtitle { font-size: 18px; margin-bottom: 8px; }
+  .subtitle { font-size: 17px; margin-bottom: 8px; }
   .mode-options { max-width: none; }
   .mode-btn { font-size: 25px; }
   .mode-info { font-size: 18px; margin: 8px 0 4px; }
-  .btn-start { font-size: 29px; }
+  .btn-start { font-size: 25px; }
   .credit { margin-top: 0; }
 
   .game-header { font-size: 20px; }
@@ -348,10 +361,15 @@ html:has(#screen-result.new-record.active) { background: #3b2205; }
 }
 /* Pantallas muy chicas */
 @media (max-width: 340px) {
-  .btn-start { font-size: 25px; }
-  .mode-btn { font-size: 22px; }
+  .btn-start { font-size: 21px; }
+  .mode-btn { font-size: 20px; }
   .opt-btn { font-size: 17px; padding-inline: 9px; }
   .result-title { font-size: 42px; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .opt-btn { min-height: 46px; padding-block: 3px; }
+  .question-text { margin: 7px 0 6px; }
+  .game-content .mascot { min-height: 0; }
 }
 @media (max-width: 760px) and (max-height: 600px) {
   .game-content .mascot { display: none; }

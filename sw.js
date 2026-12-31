@@ -6,7 +6,7 @@ const ASSETS = [
   '/adivina-bandera/style.css',
   '/adivina-bandera/script.js',
   '/adivina-bandera/manifest.json',
-  ...['hola.webp', 'bien.webp', 'ups.webp', 'record.webp', 'logo.webp', 'garamond.woff2',
+  ...['hola.webp', 'bien.webp', 'ups.webp', 'record.webp', 'logo.webp', 'pixelify.woff2', 'jersey.woff2',
       'fondo-inicio.webp', 'fondo-partida.webp', 'fondo-record.webp'].map(f => `/adivina-bandera/img/${f}`),
 ];
 

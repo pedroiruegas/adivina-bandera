@@ -64,7 +64,7 @@ No necesitas ninguna tienda — se instala directo desde el navegador.
 
 - HTML5 + CSS3 + JavaScript vanilla
 - Banderas: [flagcdn.com](https://flagcdn.com) (CDN gratuito, ~250 países)
-- Fuente: [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (incluida en `img/`, licencia OFL)
+- Fuentes: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) y, para números y mayúsculas, [Jersey 10](https://fonts.google.com/specimen/Jersey+10) (incluidas en `img/`, licencia OFL)
 - Mascota y fondos: modelados con [three.js](https://threejs.org) y guardados como imágenes; textura de la Tierra de NASA Blue Marble
 
 ---
