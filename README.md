@@ -23,11 +23,11 @@ Juego de geografía donde tienes que adivinar a qué país pertenece cada bander
 
 ## Dificultades
 
-| Modo    | Rondas | Opciones por pregunta | Pista de continente |
-|---------|--------|-----------------------|---------------------|
-| Fácil   | 10     | 3 opciones            | ✅ Sí               |
-| Normal  | 15     | 4 opciones            | ❌ No               |
-| Difícil | 20     | 5 opciones            | ❌ No               |
+| Modo    | Rondas | Opciones por pregunta | Pista de continente | Banderas |
+|---------|--------|-----------------------|---------------------|----------|
+| Fácil   | 10     | 3 opciones            | ✅ Sí               | Las más conocidas, 2 normales y a veces 1 difícil |
+| Normal  | 15     | 4 opciones            | ❌ No               | 13 normales y 2 difíciles |
+| Difícil | 20     | 5 opciones            | ❌ No               | Solo las menos conocidas |
 
 ## Características
 

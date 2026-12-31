@@ -216,6 +216,32 @@ const COUNTRIES = [
 const LOOKALIKES = { td: 'ro', ro: 'td', id: 'mc', mc: 'id' };
 
 // =============================================
+//  NIVELES
+//  Qué tan conocida es cada bandera. Para mover un país, cambia su código
+//  de lista; los que no aparecen en ninguna son difíciles.
+// =============================================
+const EASY = new Set((
+  'mx us ca br ar co cl ve uy ec bo py cu cr gt pa do jm ' +
+  'es fr de it pt gb nl be ch se no dk fi gr tr ua ru pl ie at ' +
+  'jp cn in kr sa il eg ma za au'
+).split(' '));
+const NORMAL = new Set((
+  'pe hn sv ni ht tt bs bb bz ' +
+  'cz hu ro bg rs hr sk si is al ba mk by ee lv lt lu mt me cy va ad ' +
+  'kp id th vn ph my sg ir iq pk af lk np mn kz kh jo lb sy qa ae tw bt ge ps ' +
+  'ng ke et gh dz tz ao cm ci sn zw tn ly ug ml mg cd nz fj'
+).split(' '));
+const levelOf = c => EASY.has(c.code) ? 'facil' : NORMAL.has(c.code) ? 'normal' : 'dificil';
+
+// extras: banderas de otro nivel que se cuelan en la partida; el resto son del nivel del modo
+// opciones: niveles de donde salen las respuestas incorrectas
+const MODE_MIX = {
+  facil:   { extras: () => ({ normal: 2, dificil: Math.random() < 0.5 ? 1 : 0 }), opciones: ['facil'] },
+  normal:  { extras: () => ({ dificil: 2 }), opciones: ['facil', 'normal'] },
+  dificil: { extras: () => ({}), opciones: ['normal', 'dificil'] },
+};
+
+// =============================================
 //  ESTADO
 // =============================================
 let state = {
@@ -385,8 +411,15 @@ function shuffle(arr) {
   return a;
 }
 
+function pickQuestions(mode, rounds) {
+  const take  = (level, n) => shuffle(COUNTRIES.filter(c => levelOf(c) === level)).slice(0, n);
+  const extra = Object.entries(MODE_MIX[mode].extras()).flatMap(([level, n]) => take(level, n));
+  const [first, ...rest] = take(mode, rounds - extra.length);
+  return [first, ...shuffle([...rest, ...extra])]; // la primera siempre es del nivel elegido
+}
+
 function startGame() {
-  state.questions  = shuffle(COUNTRIES).slice(0, state.rounds);
+  state.questions  = pickQuestions(state.mode, state.rounds);
   state.current    = 0;
   state.score      = 0;
   state.streak     = 0;
@@ -406,7 +439,9 @@ function flagUrl(code) {
 
 function getOptions(correct) {
   const twinCode = LOOKALIKES[correct.code];
-  const others = shuffle(COUNTRIES.filter(c => c.code !== correct.code && c.code !== twinCode));
+  const levels   = [...MODE_MIX[state.mode].opciones, levelOf(correct)];
+  const others   = shuffle(COUNTRIES.filter(c =>
+    c.code !== correct.code && c.code !== twinCode && levels.includes(levelOf(c))));
 
   // En difícil, la bandera gemela siempre está entre las opciones
   if (twinCode && state.numOptions >= 5) {
