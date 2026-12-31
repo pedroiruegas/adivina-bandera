@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Flag Quiz — Adivina la Bandera</title>
+  <title>Flagzilla — Adivina la Bandera</title>
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png" />
   <link rel="preload" href="img/pixelify.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Al cambiar style.css o script.js, subir el número de ?v= en los dos -->
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
@@ -15,7 +15,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FlagQuiz" />
+  <meta name="apple-mobile-web-app-title" content="Flagzilla" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
 </head>
 <body>
@@ -23,7 +23,7 @@
   <!-- PANTALLA: Inicio -->
   <div class="screen active" id="screen-home">
     <div class="home-content">
-      <h1 class="logo"><img src="img/logo.webp" width="881" height="260" alt="FlagQuiz" /></h1>
+      <h1 class="logo"><img src="img/logo.webp" width="816" height="259" alt="Flagzilla" /></h1>
       <button class="theme-toggle" id="themeToggleHome" aria-label="Cambiar tema" title="Cambiar tema">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A9 9 0 0 1 9.5 4a9 9 0 1 0 10.5 10.5z"/></svg>
@@ -114,7 +114,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/adivina-bandera/sw.js');

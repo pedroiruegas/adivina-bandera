@@ -1,6 +1,6 @@
 {
-  "name": "Adivina la Bandera",
-  "short_name": "FlagQuiz",
+  "name": "Flagzilla: Adivina la Bandera",
+  "short_name": "Flagzilla",
   "description": "¿Cuántas banderas del mundo reconoces?",
   "start_url": "/adivina-bandera/",
   "scope": "/adivina-bandera/",

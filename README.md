@@ -1,4 +1,4 @@
-# 🌍 Adivina la Bandera
+# 🌍 Flagzilla: Adivina la Bandera
 
 ![estado](https://img.shields.io/badge/estado-activo-brightgreen)
 ![html5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)

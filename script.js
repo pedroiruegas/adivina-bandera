@@ -1,5 +1,5 @@
 // =============================================
-//  FLAG QUIZ — script.js
+//  FLAGZILLA — script.js
 //  Banderas via flagcdn.com (código ISO 2 letras)
 // =============================================
 
@@ -369,6 +369,7 @@ function goHome() {
 //  RÉCORD (se guarda en este dispositivo)
 // =============================================
 const MODE_NAMES = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
+// La clave conserva el nombre anterior para no borrar los récords guardados
 const recordKey  = mode => `flagquiz-record-${mode}`;
 
 function getRecord(mode) {
