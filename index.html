@@ -6,7 +6,9 @@
   <title>Flag Quiz — Adivina la Bandera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <!-- Al cambiar style.css o script.js, subir el número de ?v= en los dos -->
+  <link rel="stylesheet" href="style.css?v=5" />
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
@@ -121,7 +123,7 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/adivina-bandera/sw.js');

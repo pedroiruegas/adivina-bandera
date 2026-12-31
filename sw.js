@@ -65,8 +65,11 @@ self.addEventListener('fetch', e => {
           e.waitUntil(caches.open(CACHE).then(cache => cache.put(e.request, copy)));
         }
         return response;
-      }).catch(() => caches.match(e.request, { ignoreSearch: true })
-        .then(cached => cached || Response.error()))
+      }).catch(async () =>
+        // Primero la versión exacta (?v=N); si no está, cualquier otra guardada
+        await caches.match(e.request)
+          || await caches.match(e.request, { ignoreSearch: true })
+          || Response.error())
     );
     return;
   }
